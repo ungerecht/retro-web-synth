@@ -19,11 +19,35 @@ canvas {
 .filter-display {
   position: absolute;
   top: 0;
+  left: 0;
   z-index: 2;
 }
 
 .visualiser {
   position: absolute;
   top: 0;
+  left: 0;
   z-index: 1;
+}
+
+.filter-display-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.cutoff-dot {
+  fill: white;
+  stroke: cyan;
+  stroke-width: 2;
+  cursor: grab;
+}
+
+.filter-display-overlay.dragging .cutoff-dot,
+.cutoff-dot:hover {
+  fill: cyan;
+  stroke: white;
 }

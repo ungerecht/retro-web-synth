@@ -101,6 +101,7 @@ export type FilterDisplayProps = {
   gain: number;
   isPlaying: boolean;
   fft: FFT;
+  onFrequencyChange?: (value: number) => void;
 };
 
 export type EffectsControlsProps = {

@@ -21,6 +21,37 @@ export const dbToY = (db: number, middle: number, pixelsPerDb: number) => {
   return middle - pixelsPerDb * db;
 };
 
+export const calculateFilterFrequency = (
+  event: MouseEvent | TouchEvent,
+  width: number,
+  bounding: DOMRect | undefined,
+  minFreq: number = 20,
+  maxFreq: number = 20000
+) => {
+  if (!bounding || width <= 0) {
+    return undefined;
+  }
+
+  let clientX: number;
+  if ("clientX" in event) {
+    clientX = event.clientX;
+  } else if (event.touches.length > 0) {
+    clientX = event.touches[0].clientX;
+  } else {
+    return undefined;
+  }
+
+  const originX = bounding.left ?? bounding.x ?? 0;
+  const effectiveWidth = bounding.width > 0 ? bounding.width : width;
+  const relativeX = clientX - originX;
+  const clampedX = Math.max(0, Math.min(effectiveWidth, relativeX));
+
+  let newFreq = Math.round(getFrequencyOfX(clampedX, effectiveWidth));
+  if (newFreq > maxFreq) newFreq = maxFreq;
+  if (newFreq < minFreq) newFreq = minFreq;
+  return newFreq;
+};
+
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~Key functions~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 export const keyIsPressed = (
   note: string,
