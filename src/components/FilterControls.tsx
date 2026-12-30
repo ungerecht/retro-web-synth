@@ -91,6 +91,7 @@ const FilterControls = ({ filter, isPlaying, fft }: FilterControlsProps) => {
             gain={gain}
             isPlaying={isPlaying}
             fft={fft}
+            onFrequencyChange={handleFilterFrequencyChange}
           />
         </div>
       </div>

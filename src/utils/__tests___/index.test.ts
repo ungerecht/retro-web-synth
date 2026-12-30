@@ -1,6 +1,8 @@
 import {
   dbToY,
   getXofFrequency,
+  getFrequencyOfX,
+  calculateFilterFrequency,
   keyIsPressed,
   keyIsSharp,
   valueToPercentage,
@@ -41,6 +43,77 @@ describe("FilterDisplay utils", () => {
   });
   test("dbToY returns height when db is equal to -dbScale", () => {
     expect(dbToY(-dbScale, middle, pixelsPerDb)).toBe(height);
+  });
+
+  test("calculateFilterFrequency computes clamped logarithmic frequency from mouse and touch events", () => {
+    const bounding = {
+      left: 100,
+      x: 100,
+      width: 256,
+      top: 0,
+      y: 0,
+      height: 156,
+      right: 356,
+      bottom: 156,
+      toJSON: () => {},
+    } as DOMRect;
+
+    expect(
+      calculateFilterFrequency(
+        { clientX: 100 } as MouseEvent,
+        256,
+        bounding
+      )
+    ).toBe(20);
+    expect(
+      calculateFilterFrequency(
+        { clientX: 356 } as MouseEvent,
+        256,
+        bounding
+      )
+    ).toBe(20000);
+    expect(
+      calculateFilterFrequency(
+        { clientX: 228 } as MouseEvent,
+        256,
+        bounding
+      )
+    ).toBe(Math.round(getFrequencyOfX(128, 256)));
+    expect(
+      calculateFilterFrequency(
+        { clientX: 50 } as MouseEvent,
+        256,
+        bounding
+      )
+    ).toBe(20);
+    expect(
+      calculateFilterFrequency(
+        { clientX: 500 } as MouseEvent,
+        256,
+        bounding
+      )
+    ).toBe(20000);
+    expect(
+      calculateFilterFrequency(
+        { touches: [{ clientX: 228 }] } as unknown as TouchEvent,
+        256,
+        bounding
+      )
+    ).toBe(Math.round(getFrequencyOfX(128, 256)));
+    expect(
+      calculateFilterFrequency(
+        { touches: [] } as unknown as TouchEvent,
+        256,
+        bounding
+      )
+    ).toBeUndefined();
+    expect(
+      calculateFilterFrequency(
+        { clientX: 150 } as MouseEvent,
+        256,
+        undefined
+      )
+    ).toBeUndefined();
   });
 });
 
